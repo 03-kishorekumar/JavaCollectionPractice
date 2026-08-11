@@ -1,9 +1,6 @@
 package com.practice.Map;
 
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Scanner;
+import java.util.*;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
@@ -21,7 +18,7 @@ public class DuplicateWords
 
         String[] words = sentence.split("\\s+");
 
-        Map<String,Integer> map = new HashMap<>();
+        Map<String,Integer> map = new LinkedHashMap<>();
 
         for (String word : words)
         {
@@ -34,6 +31,9 @@ public class DuplicateWords
                 map.put(word,1);
             }
         }
+
+        System.out.println("Frequencies of words : " + map);
+        map.forEach((s,count)-> System.out.println(s + " : " + count));
 
         System.out.println("\n Duplicate Words ");
         boolean found = false;
@@ -53,6 +53,7 @@ public class DuplicateWords
         Map<String,Long> frequnecyMap = Arrays.stream(sentence.split("\\s+"))
                 .collect(Collectors.groupingBy(
                         Function.identity(),
+                        LinkedHashMap::new,
                         Collectors.counting()
                 )
                 );
