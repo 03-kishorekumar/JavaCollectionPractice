@@ -38,8 +38,10 @@ public class UniqueCharactersWords
 
         String sentence = sc.nextLine();
 
-        sentence.toLowerCase().replaceAll("[^a-zA-Z ]","");
+        // This line replaces all non-alphabetical and non-space characters with an empty string, effectively removing them from the sentence.
+        sentence = sentence.toLowerCase().replaceAll("[^a-zA-Z ]","");
 
+        // This line splits the sentence into an array of words using whitespace as the delimiter.
         String[] words = sentence.split("\\s+");
 
         Map<String,Integer> wordMap = new HashMap<>();
